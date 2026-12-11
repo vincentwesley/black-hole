@@ -55,3 +55,15 @@ Typecheck, lint, unit and e2e pass; axe clean; works at 375px and desktop in dar
 - No `preinstall`/`install`/`postinstall`/`prepare` scripts, no `curl | sh`. Actions pinned to commit SHAs with least-privilege `permissions:`, no `pull_request_target`.
 - Credit third-party assets in `THIRD_PARTY_NOTICES.md`. Fan projects carry a non-affiliation disclaimer.
 - README says "provided as is, no warranty" and lists the secrets and network calls the project needs.
+
+## Progress notes (every session)
+
+Before a session ends, update `docs/next-session.md`. Both of Vin's Claude accounts start from it, and his project tracker is synced from it each day. Keep a `## Status` section at the top of that file with these five lines, current and short:
+
+- Status: one of Next, Planning, Building, In review, Shipped, Paused
+- Updated: the date (YYYY-MM-DD)
+- This session: what changed
+- Next step: the single next thing to do
+- Waiting on Vin: anything only Vin can do, or "nothing"
+
+Commit it with the session's work. Skip this only when the session changed nothing.
