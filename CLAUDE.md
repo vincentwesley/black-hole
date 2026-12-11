@@ -67,3 +67,9 @@ Before a session ends, update `docs/next-session.md`. Both of Vin's Claude accou
 - Waiting on Vin: anything only Vin can do, or "nothing"
 
 Commit it with the session's work. Skip this only when the session changed nothing.
+
+## Done when
+
+Live at a public URL with the flyable black hole, photon ring, lensed accretion disk and Doppler beaming running smoothly, and a README with screenshots.
+
+Once this is met, the project is finished: don't add features or polish, only fix real bugs.
