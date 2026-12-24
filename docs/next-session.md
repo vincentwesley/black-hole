@@ -2,8 +2,9 @@
 
 ## Status
 - Status: Shipped
-- Updated: 2026-12-21
-- This session: added this Status block so the DevPulse hub can show the project's stage (docs only, no code change). The 21 Dec live-site check found nothing to fix.
+- Updated: 2026-12-24
+- This session (24 Dec, builder): the open PRs (#11 status block, #13 vite security update) and the Dependabot group #9 are now one draft, so Vin merges once.
+- Earlier: added this Status block so the DevPulse hub can show the project's stage (docs only, no code change). The 21 Dec live-site check found nothing to fix.
 - Next step: check it on a real GPU and note the fps; v2 (Kerr black hole) after that.
 - Waiting on Vin: merge Dependabot #9; the real-GPU fps check.
 
