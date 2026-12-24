@@ -1,5 +1,12 @@
 > Update at the end of any session that changed state. Keep it lean. Detail lives in `docs/HANDOVER.md`.
 
+## Status
+- Status: Shipped
+- Updated: 2026-12-21
+- This session: added this Status block so the DevPulse hub can show the project's stage (docs only, no code change). The 21 Dec live-site check found nothing to fix.
+- Next step: check it on a real GPU and note the fps; v2 (Kerr black hole) after that.
+- Waiting on Vin: merge Dependabot #9; the real-GPU fps check.
+
 Continue work on **Black Hole (3D-18)** (repo `vincentwesley/black-hole`, deploys to GitHub Pages).
 
 ## Before anything
