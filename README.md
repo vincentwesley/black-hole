@@ -6,7 +6,7 @@
 
 A real-time black hole you can fly around, in a browser tab. Every pixel traces a ray of light backwards through the curved spacetime of a Schwarzschild black hole, so the photon ring, the shadow and the warped image of the accretion disk behind it all come out of the maths, not a texture. The near side of the disk is brightened and blued by Doppler beaming.
 
-### ▶ [Open it in your browser](https://vincentwesley.github.io/black-hole/)
+**Live:** https://vincentwesley.github.io/black-hole/ · **Stage:** finished; only real bugs get fixed
 
 Needs WebGL2 (any current desktop or phone browser). Drag to orbit; pinch, Ctrl/⌘ + scroll or the +/− buttons to zoom. Plain scrolling moves down the page.
 
