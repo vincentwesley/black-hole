@@ -1,5 +1,14 @@
 > Update at the end of any session that changed state. Keep it lean. Detail lives in `docs/HANDOVER.md`.
 
+## Status
+- Status: Shipped
+- Updated: 2026-12-25
+- This session (24 Dec, builder): the open PRs (#11 status block, #13 vite security update) and the Dependabot group #9 are now one draft, so Vin merges once. the README opens with the live link, the stage and a picture. Dependabot now follows house's preset (monthly, one group, a week's wait after a release).
+- Earlier: added this Status block so the DevPulse hub can show the project's stage (docs only, no code change). The 21 Dec live-site check found nothing to fix.
+- 25 Dec: on an iPhone held sideways words and buttons stood under the notch; they keep clear of it now (`--edge-l`, `--edge-r` in style.css)
+- Next step: check it on a real GPU and note the fps; v2 (Kerr black hole) after that.
+- Waiting on Vin: merge Dependabot #9; the real-GPU fps check.
+
 Continue work on **Black Hole (3D-18)** (repo `vincentwesley/black-hole`, deploys to GitHub Pages).
 
 ## Before anything
