@@ -3,6 +3,8 @@
 
 *, *::before, *::after { box-sizing: border-box; }
 html { background: var(--bg); }
+/* The render runs behind an iPhone's notch when it is held sideways; words and buttons keep clear of it (0 everywhere else). */
+:root { --edge-l: max(1rem, env(safe-area-inset-left, 0px)); --edge-r: max(1rem, env(safe-area-inset-right, 0px)); }
 [id] { scroll-margin-top: 1rem; }
 body { margin: 0; background: var(--bg); color: var(--fg); font: 1rem/1.55 var(--font-body); }
 h1, h2, h3 { font-family: var(--font-head); margin: 0 0 0.5rem; line-height: 1.15; }
@@ -39,14 +41,14 @@ sub { line-height: 0; }
 .hud--top {
   inset: 0 0 auto 0;
   display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: space-between; gap: 0 1rem;
-  padding: max(1rem, env(safe-area-inset-top)) 1rem 1rem;
+  padding: max(1rem, env(safe-area-inset-top)) var(--edge-r) 1rem var(--edge-l);
 }
 .hud--top > div { flex: 1 1 0; min-width: 0; }
 .hud--top h1 { font-size: clamp(1.8rem, 5vw, 3rem); margin: 0.15rem 0 0; letter-spacing: -0.01em; }
 .hud--top .hs-eyebrow { color: #aebb9f; }
 .hud--top button { pointer-events: auto; text-shadow: none; white-space: nowrap; flex: none; }
 .hud--stats {
-  left: 1rem; bottom: 1rem;
+  left: var(--edge-l); bottom: 1rem;
   display: flex; gap: 0.9rem; font-size: 0.8rem; color: #aebb9f;
 }
 .hud--stats b { color: #e9f0df; font-weight: 600; }
@@ -60,7 +62,7 @@ sub { line-height: 0; }
 }
 .jump a:hover { color: #4fe0a0; border-bottom-color: #4fe0a0; }
 
-.hud--tools { left: 1rem; bottom: 2.9rem; display: flex; gap: 0.5rem; }
+.hud--tools { left: var(--edge-l); bottom: 2.9rem; display: flex; gap: 0.5rem; }
 /* Toolbar buttons and the cue are hs-btn variants (offset shadow, springy hover, focus ring). */
 .tbtn { pointer-events: auto; width: 44px; padding: 0; justify-content: center; font: 500 1.4rem/1 var(--font-mono); text-shadow: none; }
 .tbtn[hidden] { display: none; }
@@ -68,7 +70,7 @@ sub { line-height: 0; }
 .tbtn[aria-pressed="true"] { color: var(--accent); }
 
 /* Hide-interface mode: only the render and one way back. */
-.show-ui { position: absolute; z-index: 4; right: 1rem; bottom: 1rem; display: none; font-size: 0.85rem; opacity: 0.55; }
+.show-ui { position: absolute; z-index: 4; right: var(--edge-r); bottom: 1rem; display: none; font-size: 0.85rem; opacity: 0.55; }
 .show-ui:is(:hover, :focus-visible) { opacity: 1; }
 .ui-hidden .show-ui { display: inline-flex; }
 .ui-hidden .hud:not(.hud--toast), .ui-hidden .panel { display: none; }
@@ -88,7 +90,7 @@ sub { line-height: 0; }
 
 /* ---- controls panel ---- */
 .panel {
-  position: absolute; z-index: 3; right: 1rem; bottom: 1rem;
+  position: absolute; z-index: 3; right: var(--edge-r); bottom: 1rem;
   width: min(20rem, calc(100% - 2rem));
   max-height: calc(100% - 7.5rem); overflow: auto;
   padding: 0.6rem 0.9rem;
@@ -140,7 +142,7 @@ sub { line-height: 0; }
 .row .hs-btn { flex: 1 1 auto; justify-content: center; font-size: 0.92rem; }
 
 /* ---- page below the render ---- */
-.page, footer { max-width: 64rem; margin: 0 auto; padding: 1rem; }
+.page, footer { max-width: 64rem; margin: 0 auto; padding: 1rem var(--edge-r) 1rem var(--edge-l); }
 .page { display: grid; gap: 1.5rem; padding-top: 2.5rem; }
 .about h2, .refs h2, .keys h2 { font-size: clamp(1.4rem, 3.5vw, 2rem); margin-top: 0.35rem; }
 .about:focus { outline: none; }
@@ -157,9 +159,9 @@ footer { padding-bottom: 2rem; }
 @media (max-width: 720px) {
   .hud--top .hs-btn { min-height: 40px; padding: 0.4rem 0.7rem; font-size: 0.88rem; }
   .hud--top .hs-eyebrow { font-size: 0.68rem; letter-spacing: 0.08em; }
-  .panel { left: 1rem; right: 1rem; width: auto; bottom: 0.75rem; max-height: 62%; }
+  .panel { left: var(--edge-l); right: var(--edge-r); width: auto; bottom: 0.75rem; max-height: 62%; }
   .panel:not([open]) { left: auto; }
-  .hud--stats { bottom: auto; top: 7.6rem; left: 1rem; }
+  .hud--stats { bottom: auto; top: 7.6rem; left: var(--edge-l); }
   .hud--tools { bottom: 0.75rem; }
   /* Phones: the open panel is a bottom sheet; the bottom-row HUD steps aside for it. */
   .stage:has(#panel[open]) :is(.hud--bottom, .hud--tools) { display: none; }
